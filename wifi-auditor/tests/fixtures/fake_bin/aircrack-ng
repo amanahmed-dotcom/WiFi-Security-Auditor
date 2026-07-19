@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Fake `aircrack-ng` for integration testing. capture_handshake.sh calls
+# this after each deauth round to check whether a handshake has landed yet
+# (its early-stop check). This stub simulates the handshake appearing after
+# the 2nd call, so the test can verify the early-stop logic actually fires
+# instead of running the full MAX_DEAUTH_ROUNDS every time.
+
+COUNTER_FILE="/tmp/fake_aircrack_call_counter"
+
+count=0
+if [ -f "$COUNTER_FILE" ]; then
+    count=$(cat "$COUNTER_FILE")
+fi
+count=$((count + 1))
+echo "$count" > "$COUNTER_FILE"
+
+if [ "$count" -ge 2 ]; then
+    echo "   #  BSSID              ESSID                     Encryption"
+    echo ""
+    echo "   1  AA:BB:CC:DD:EE:FF  TestNetwork               WPA (1 handshake)"
+else
+    echo "   #  BSSID              ESSID                     Encryption"
+    echo ""
+    echo "   1  AA:BB:CC:DD:EE:FF  TestNetwork               WPA (0 handshake)"
+fi

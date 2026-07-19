@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Fake `aireplay-ng` for integration testing - just logs the call and exits.
+echo "[fake aireplay-ng] would send deauth: $*" >&2
+exit 0

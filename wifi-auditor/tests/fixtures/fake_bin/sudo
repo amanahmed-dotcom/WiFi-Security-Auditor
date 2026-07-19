@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Fake `sudo` for integration testing - just execs the given command directly.
+# This lets tests run capture_handshake.sh's real (non-dry-run) code path
+# without needing actual root/sudo, by putting this stub earlier in PATH.
+exec "$@"

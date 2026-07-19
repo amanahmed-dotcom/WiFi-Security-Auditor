@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Fake `airodump-ng` for integration testing. Real airodump-ng runs until
+# killed (Ctrl+C) while writing capture files. This stub: parses out the
+# --write prefix, creates a fake .cap file immediately (simulating a
+# handshake having been captured), then sleeps briefly before exiting on
+# its own - simulating a bounded test run instead of needing a real Ctrl+C.
+
+WRITE_PREFIX=""
+args=("$@")
+for ((i=0; i<${#args[@]}; i++)); do
+    if [ "${args[$i]}" == "--write" ]; then
+        WRITE_PREFIX="${args[$((i+1))]}"
+    fi
+done
+
+if [ -n "$WRITE_PREFIX" ]; then
+    mkdir -p "$(dirname "$WRITE_PREFIX")"
+    # Write a plausible-sized fake capture file (real .cap files are binary;
+    # content doesn't matter for testing script control-flow/logging logic).
+    head -c 2048 /dev/urandom > "${WRITE_PREFIX}-01.cap" 2>/dev/null || dd if=/dev/zero of="${WRITE_PREFIX}-01.cap" bs=1 count=2048 2>/dev/null
+fi
+
+echo "[fake airodump-ng] simulating capture run..." >&2
+sleep 8
+echo "[fake airodump-ng] exiting (simulated end of capture)" >&2
