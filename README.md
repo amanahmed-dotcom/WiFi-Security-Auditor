@@ -6,7 +6,8 @@ A structured toolkit for Wi-Fi security auditing, network scanning, handshake ca
 
 
 Step 1: Update your package list
-Bash
+
+```Bash
 sudo apt update
 
 Step 2: Install required system tools and dependencies
