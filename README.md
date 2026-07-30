@@ -4,6 +4,40 @@ A structured toolkit for Wi-Fi security auditing, network scanning, handshake ca
 
 > ⚠️ **Disclaimer:** This tool is intended solely for authorized security audits, penetration testing, and educational purposes. Do not run this against networks without explicit permission.
 
+
+Step 1: Update your package list
+Bash
+sudo apt update
+
+Step 2: Install required system tools and dependencies
+What it does: Installs aircrack-ng (the suite used by your scripts for wireless auditing), iw and wireless-tools (for managing Wi-Fi interfaces and monitor mode), Python 3 (to run your analysis scripts), and git (to clone the repo).
+
+Bash
+sudo apt install -y aircrack-ng iw wireless-tools python3 python3-pip git
+
+Step 3: Clone your repository and enter the directory
+What it does: Downloads your wifi-auditor project files from GitHub onto your machine and moves your terminal inside the project folder. 
+
+Bash
+git clone https://github.com/your-username/wifi-auditor.git
+cd wifi-auditor
+
+Step 4: Make the scripts executable
+What it does: Gives Linux permission to run all .sh scripts inside the scripts/ folder and the run_all_tests.sh test runner as executable programs.
+
+Bash
+chmod +x scripts/*.sh run_all_tests.sh
+Step 5: Verify the installation
+What it does: Executes your project's built-in dependency checker to verify that all required tools (aircrack-ng, airodump-ng, etc.) are installed correctly and ready to use.
+
+Bash
+./scripts/check_dependencies.sh
+Optional Step: Run all tests
+What it does: Runs your integrated test suite to ensure the Python modules and shell integration scripts are working properly on your machine.
+
+Bash
+./run_all_tests.sh
+
 ---
 
 ## 📁 Repository Structure
